@@ -1,0 +1,62 @@
+﻿@model WebApplication11.Models.Products3
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ProductImage" />
+
+    <div class="modal-header bg-warning">
+        <h5>Edit Product</h5>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+
+        <label>Product Name</label>
+        <input asp-for="ProductName" class="form-control" />
+
+        <label>Category</label>
+        <select asp-for="Category" class="form-select">
+            <option>Mobile</option>
+            <option>Laptop</option>
+            <option>Monitor</option>
+            <option>Jewellery</option>
+            <option>Accessories</option>
+            <option>Books</option>
+        </select>
+
+        <label>Brand</label>
+        <input asp-for="Brand" class="form-control" />
+
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" />
+
+        <label>Stock</label>
+        <input asp-for="Stock" class="form-control" />
+
+        <label>Status</label>
+        <select asp-for="Status" class="form-select">
+            <option>Active</option>
+            <option>Inactive</option>
+        </select>
+
+        <label>Description</label>
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+
+        <label>Change Image</label>
+        <input asp-for="ImageFile"
+               type="file"
+               class="form-control" />
+
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit"
+                class="btn btn-warning">
+            Update Product
+        </button>
+    </div>
+
+</form>

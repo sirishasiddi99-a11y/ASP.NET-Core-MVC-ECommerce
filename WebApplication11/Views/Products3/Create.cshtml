@@ -1,0 +1,135 @@
+﻿@model WebApplication11.Models.Products3
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f9;
+    }
+
+    .container {
+        width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    h2 {
+        text-align: center;
+        color: #007bff;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0 15px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .btn-save {
+        background: green;
+        color: white;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+        .btn-save:hover {
+            background: darkgreen;
+        }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        text-decoration: none;
+        color: gray;
+    }
+</style>
+
+<div class="container">
+
+    <h2>Create Product</h2>
+
+    <div class="container mt-4">
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3>
+                        <i class="bi bi-plus-circle"></i>
+                        Add New Product1
+                    </h3>
+                </div>
+                <div class="card-body">
+
+                   <label>Product Name</label>
+                    <input asp-for="ProductName" />
+
+                    <label>Category</label>
+
+                    <select asp-for="Category">
+                        <option value="">--Select Category--</option>
+                        <option>Mobile</option>
+                        <option>Laptop</option>
+                        <option>Monitor</option>
+                        <option>Jewellery</option>
+                        <option>Accessories</option>
+                        <option>Books</option>
+                    </select>
+
+                    <label>Brand</label>
+                    <input asp-for="Brand" />
+
+                      <label>Price</label>
+                      <input asp-for="Price" />
+
+                           <label>Stock</label>
+                            <input asp-for="Stock" />
+
+                         <label>Status</label>
+                       <select asp-for="Status">
+                            <option>Active</option>
+                           <option>Inactive</option>
+                       </select>
+
+                       <label>Product Image</label>
+                     <input asp-for="ImageFile" type="file" />
+
+                    <label>Description</label>
+
+                    <textarea asp-for="Description"
+                              rows="4"
+                              class="form-control"
+                              placeholder="Enter product description"></textarea>
+
+                     <button type="submit" class="btn-save">Save</button>
+
+                     </div>
+                </form>
+
+                   <a asp-action="Index" class="btn-back">
+                    ← Back to List
+                   </a>
+
+        </div>   <!-- card-body -->
+    </div>       <!-- card -->
+</div>       <!-- container mt-4 -->
+
+</div>  <!-- main container -->

@@ -1,0 +1,122 @@
+﻿@model WebApplication11.Models.Products3
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f9;
+    }
+
+    .container {
+        width: 550px;
+        margin: 40px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+    }
+
+    h2 {
+        text-align: center;
+        color: orange;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    img {
+        width: 120px;
+        height: 120px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .btn-update {
+        width: 100%;
+        padding: 10px;
+        background: orange;
+        color: white;
+        border: none;
+        border-radius: 5px;
+    }
+
+        .btn-update:hover {
+            background: darkorange;
+        }
+
+    .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+
+<div class="container">
+
+    <h2>Edit Product</h2>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="ProductImage" />
+
+        <label>Product Name</label>
+        <input asp-for="ProductName" />
+
+        <label>Category</label>
+        <select asp-for="Category">
+            <option value="Mobile">Mobile</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Jewellery">Jewellery</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Books">Books</option>
+        </select>
+
+        <label>Brand</label>
+        <input asp-for="Brand" />
+
+        <label>Price</label>
+        <input asp-for="Price" />
+
+        <label>Stock</label>
+        <input asp-for="Stock" />
+
+        <label>Status</label>
+        <select asp-for="Status">
+            <option>Active</option>
+            <option>Inactive</option>
+        </select>
+
+        <label>Description</label>
+        <textarea asp-for="Description" rows="4"></textarea>
+
+        <label>Current Image</label><br />
+        <img src="~/Image/@Model.ProductImage" />
+
+        <label>Change Image</label>
+        <input asp-for="ImageFile" type="file" />
+
+        <button type="submit" class="btn-update">
+            Update Product
+        </button>
+
+    </form>
+
+    <a asp-action="Index" class="btn-back">
+        ← Back to List
+    </a>
+
+</div>
